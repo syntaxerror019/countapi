@@ -50,6 +50,7 @@ h1{font:500 clamp(2.3rem,5.4vw,3.5rem)/1.06 var(--serif);letter-spacing:-.025em;
 .pills .ok .dot{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 .pills b{font-weight:500;color:var(--ink)}
 .pills span{font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.pills iframe{display:block;align-self:center;border:0;border-radius:6px}
 
 .try{--panel:#211f1c;--pink:#ece9e2;--pmuted:#9b968c;--pline:#3a3834;background:var(--panel);color:var(--pink);border-radius:18px;padding:22px 22px 20px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 48px -24px rgba(31,29,26,.45)}
 .try .bar{display:flex;gap:6px;margin-bottom:18px}
@@ -146,7 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a href="#endpoints">Endpoints</a>
     <a href="#shields">Shields</a>
     <a href="#faq" class="opt">FAQ</a>
-    <a href="https://stats.uptimerobot.com/qTeFyzz83B/803060687" class="opt">Uptime</a>
+    <a href="https://countapi-uptime.mileshilliard.com/" class="opt">Uptime</a>
     <a href="https://github.com/syntaxerror019/countapi/">GitHub</a>
   </div>
 </nav>
@@ -161,7 +162,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn solid" href="#start">Get started</a>
         <a class="btn" href="https://github.com/syntaxerror019/countapi/">View on GitHub</a>
       </div>
-      <div class="pills"><span id="statusPill"><i class="dot"></i><b>Checking status</b></span><span>Open source</span><span>Public counters</span></div>
+      <div class="pills"><iframe src="https://countapi-uptime.mileshilliard.com/badge?theme=dark" width="250" height="30" frameborder="0" scrolling="no" style="color-scheme: normal" title="Uptime status"></iframe><span>Open source</span><span>Public counters</span></div>
     </div>
 
     <div>
@@ -322,7 +323,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>© 2026 <a href="https://www.mileshilliard.com/">Miles Hilliard</a></span>
-    <span><a href="https://stats.uptimerobot.com/qTeFyzz83B/803060687">Uptime</a> · <a href="https://github.com/syntaxerror019/countapi/">GitHub</a> · <a href="https://www.mileshilliard.com/">Contact</a></span>
+    <span><a href="https://countapi-uptime.mileshilliard.com/">Uptime</a> · <a href="https://github.com/syntaxerror019/countapi/">GitHub</a> · <a href="https://www.mileshilliard.com/">Contact</a></span>
   </div>
 </footer>
 
@@ -430,15 +431,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     var d = r.json; if(!d) return;
     if(typeof d.total_requests === 'number') countUp($('s-req'), d.total_requests);
     if(typeof d.total_keys === 'number') countUp($('s-keys'), d.total_keys);
-    var pill = $('statusPill');
-    if(d.status === 'operational'){
-      pill.classList.add('ok');
-      pill.querySelector('b').textContent = 'Operational' + (d.version ? ' · v' + d.version : '');
-    } else {
-      pill.querySelector('b').textContent = d.status || 'Status unknown';
-    }
-  }).catch(function(){
-    $('statusPill').querySelector('b').textContent = 'Status unavailable';
   });
 })();
 </script>

@@ -1,5 +1,9 @@
 # CountAPI
 
+[![Better Stack Badge](https://incidents.betterstack.com/status-badges/v3/monitor/35w4q.svg)](https://incidents.betterstack.com/?utm_source=status_badge)
+
+<iframe src="https://countapi-uptime.mileshilliard.com/badge?theme=dark" width="250" height="30" frameborder="0" scrolling="no" style="color-scheme: normal"></iframe>
+
 A free, no-auth, no-rate-limit counting API for developers.
 
 CountAPI is a lightweight spin-off inspired by the original countapi.xyz. It provides a simple way to track counters using unique keys — perfect for blogs, apps, scripts, or personal projects.
