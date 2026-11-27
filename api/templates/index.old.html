@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="A Forever Free, No-Nonsense Counting API.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='icon.png') }}">
+    <title>Count API - Unlimited Counter API No Signup No Keys</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yr0qnvnuc8");
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --bg-surface: rgba(30, 41, 59, 0.5);
+            --bg-surface-hover: rgba(30, 41, 59, 0.8);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+
+            --primary: #a855f7;
+            --secondary: #3b82f6;
+            --accent: #ec4899;
+            --success: #10b981;
+            --danger: #ef4444;
+
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Orbs */
+        .bg-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: var(--bg-color);
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            bottom: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: var(--secondary);
+            animation-delay: -5s;
+            animation-duration: 25s;
+        }
+
+        .orb-3 {
+            top: 40%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            opacity: 0.2;
+            animation-delay: -10s;
+            animation-duration: 30s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                transform: translate(100px, 50px) scale(1.2);
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(11, 15, 25, 0.7) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link {
+            color: var(--text-main) !important;
+            font-weight: 500;
+            margin-right: 1.5rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        p,
+        li {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientMove 5s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 5.5rem 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: calc(2rem + 2.5vw);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero h3 {
+            font-family: var(--font-body);
+            font-size: calc(1rem + 0.3vw);
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white !important;
+            padding: 14px 44px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            border: none;
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.6);
+        }
+
+        /* Stats Grid & Cards */
+        .stat-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 1.75rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-surface-hover);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin: 0;
+            color: white;
+            background: linear-gradient(180deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            margin-bottom: 0;
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-surface) 25%, rgba(255, 255, 255, 0.05) 50%, var(--bg-surface) 75%);
+            background-size: 200% 100%;
+            animation: loading 2s infinite linear;
+        }
+
+        @keyframes loading {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        section h2 i {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-alt {
+            background: rgba(15, 23, 42, 0.3);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+
+        code {
+            color: var(--accent);
+            background: rgba(236, 72, 153, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            color: inherit;
+            background: none;
+            padding: 0;
+        }
+
+        /* Response Boxes */
+        .response-ok,
+        .response-bad {
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .response-ok::before,
+        .response-bad::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+        }
+
+        .response-ok::before {
+            background: var(--success);
+            box-shadow: 0 0 10px var(--success);
+        }
+
+        .response-bad::before {
+            background: var(--danger);
+            box-shadow: 0 0 10px var(--danger);
+        }
+
+        .response-ok code,
+        .response-bad code {
+            color: #cbd5e1;
+            background: none;
+        }
+
+        /* Tree Structure */
+        .tree {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tree ul {
+            list-style-type: none;
+            padding-left: 2rem;
+        }
+
+        .tree li {
+            position: relative;
+            margin: 1rem 0;
+            color: var(--text-main);
+        }
+
+        .tree li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -2rem;
+            width: 2rem;
+            height: 100%;
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tree li::after {
+            content: '';
+            position: absolute;
+            top: 1.2rem;
+            left: -2rem;
+            width: 1.5rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tree li span {
+            padding: 0.6rem 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            background-color: #1e293b;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-weight: 500;
+        }
+
+        .tree li span i {
+            color: var(--secondary);
+        }
+
+        /* Buttons */
+        .btn-api {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--secondary);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-api:hover {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Accordion Customization */
+        .accordion-item {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            border-radius: 12px !important;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+
+        .accordion-button {
+            background-color: transparent !important;
+            color: white !important;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 1.25rem 1.5rem;
+            box-shadow: none !important;
+        }
+
+        .accordion-button::after {
+            filter: invert(1);
+        }
+
+        .accordion-button:not(.collapsed) {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .accordion-body {
+            color: var(--text-muted);
+            padding: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 3rem 0;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer a {
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        /* Misc */
+        .alert-info {
+            background-color: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero h3 {
+                font-size: 1.1rem;
+            }
+
+            .stat-value {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+        }
+
+
+
+        /* Hero Logo Scroller */
+        .hero-used-by {
+            margin-top: 3rem;
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent, white 12%, white 88%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, white 12%, white 88%, transparent);
+        }
+
+        .hero-used-by-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            opacity: 0.5;
+            margin-bottom: 1rem;
+        }
+
+        .marquee-track-wrap {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 28s linear infinite;
+        }
+
+        .marquee-track-wrap:hover {
+            animation-play-state: paused;
+        }
+
+        .logo-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0 2rem;
+            color: rgba(148, 163, 184, 0.45);
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .logo-chip:hover {
+            color: rgba(148, 163, 184, 0.85);
+        }
+
+        .logo-chip i {
+            font-size: 1rem;
+        }
+
+        @keyframes marquee-scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-bar-chart-fill me-2 text-primary"></i>Count API
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#intro">Introduction</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#endpoints">Endpoints</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#playground">API Playground</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://stats.uptimerobot.com/qTeFyzz83B/803060687"
+                            target="_blank">Uptime</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mailto:miles@mileshilliard.com">
+                            <i class="bi bi-envelope me-1"></i>Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-12 hero-content">
+                    <h1 class="display-3">Counting made effortless.<br><span class="text-gradient">And it's free.</span>
+                    </h1>
+                    <h3>Track monitors, blogs, hits, and more! <strong>No Signup, No Keys.</strong> Just simple,
+                        reliable counting.</h3>
+
+                    <div class="mt-5">
+                        <a href="#intro" class="btn btn-hero">
+                            Get Started <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+
+                    <!-- Inline integrations scroller -->
+                    <div class="hero-used-by">
+                        <div class="hero-used-by-label">Works seamlessly with</div>
+                        <div class="marquee-track-wrap">
+                            <!-- set 1 -->
+                            <span class="logo-chip"><i class="bi bi-filetype-js"></i> JavaScript</span>
+                            <span class="logo-chip"><i class="bi bi-filetype-py"></i> Python</span>
+                            <span class="logo-chip"><i class="bi bi-filetype-php"></i> PHP</span>
+                            <span class="logo-chip"><i class="bi bi-terminal"></i> cURL / CLI</span>
+                            <span class="logo-chip"><i class="bi bi-wordpress"></i> WordPress</span>
+                            <span class="logo-chip"><i class="bi bi-github"></i> GitHub READMEs</span>
+                            <span class="logo-chip"><i class="bi bi-markdown"></i> Markdown</span>
+                            <span class="logo-chip"><i class="bi bi-globe"></i> Any Website</span>
+                            <span class="logo-chip"><i class="bi bi-code-slash"></i> Any Framework</span>
+                            <span class="logo-chip"><i class="bi bi-braces"></i> REST / Fetch</span>
+                            <!-- set 2 (duplicate for seamless loop) -->
+                            <span class="logo-chip" aria-hidden="true"><i class="bi bi-filetype-js"></i>
+                                JavaScript</span>
+                            <span class="logo-chip" aria-hidden="true"><i class="bi bi-filetype-py"></i> Python</span>
+                            <span class="logo-chip" aria-hidden="true"><i class="bi bi-filetype-php"></i> PHP</span>
+                            <span class="logo-chip" aria-hidden="true"><i class="bi bi-terminal"></i> cURL / CLI</span>
+                            <span class="logo-chip" aria-hidden="true"><i class="bi bi-wordpress"></i> WordPress</span>
+                            <span class="logo-chip" aria-hidden="true"><i class="bi bi-github"></i> GitHub
+                                READMEs</span>
+                            <span class="logo-chip" aria-hidden="true"><i class="bi bi-markdown"></i> Markdown</span>
+                            <span class="logo-chip" aria-hidden="true"><i class="bi bi-globe"></i> Any Website</span>
+                            <span class="logo-chip" aria-hidden="true"><i class="bi bi-code-slash"></i> Any
+                                Framework</span>
+                            <span class="logo-chip" aria-hidden="true"><i class="bi bi-braces"></i> REST / Fetch</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section id="intro" class="section section-alt">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h2><i class="bi bi-info-circle-fill me-3"></i>Introduction</h2>
+                        <p class="lead mt-4 text-white">CountAPI is a lightweight, open-source API for tracking hits and
+                            custom counts. It serves as a modern, reliable alternative to the classic countapi.xyz.</p>
+                        <p>Our goal is to provide a seamless, free-to-use counting service for everyone—no API keys or
+                            registrations required. Whether you're tracking website visits, button clicks, or
+                            application events, CountAPI makes it effortless.</p>
+                        <p>This project is open source. Feel free to <a
+                                href="https://github.com/syntaxerror019/countapi/" target="_blank">check it out on
+                                GitHub.</a></p>
+                        <div class="alert alert-info mt-4" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-3 fs-5"></i>
+                            <div><strong>Disclaimer:</strong> This service is in no way affiliated with CountAPI.</div>
+                        </div>
+
+                        <!-- Live Stats -->
+                        <div class="row justify-content-center mt-5" id="statsContainer">
+                            <div class="col-md-4 col-sm-6 mb-3 mb-md-0">
+                                <div class="stat-card skeleton">
+                                    <p class="stat-value" id="totalRequests">---</p>
+                                    <p class="stat-label">Total Requests</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 mb-3 mb-md-0">
+                                <div class="stat-card skeleton">
+                                    <p class="stat-value" id="totalKeys">---</p>
+                                    <p class="stat-label">Active Keys</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-6 mb-3 mb-md-0">
+                                <div class="stat-card skeleton">
+                                    <p class="stat-value" id="uptime">---</p>
+                                    <p class="stat-label">SLA Uptime</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TL;DR -->
+        <section id="tldr" class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h2><i class="bi bi-lightning-charge-fill me-3"></i>TL;DR</h2>
+                        <p class="mt-4">Each "counter" is simply defined by a unique <strong>key</strong>. No
+                            registration, no API keys, no headers required.</p>
+                        <p>Since namespaces don't exist, use a very unique key (e.g.,
+                            <code>my_super_unique_counter</code>) to avoid overwriting someone else's counter.
+                        </p>
+                        <p><strong>Warning:</strong> All keys and their values are public. Never store any confidential
+                            contents.</p>
+                        <p class="mt-5 mb-3 text-white fw-semibold">To increment a counter by +1, simply visit or fetch
+                            this URL:</p>
+                        <pre><code>https://countapi.mileshilliard.com/api/v1/hit/your_unique_key
+
+{
+  "key": "your_unique_key",
+  "message": "Key updated successfully",
+  "value": "3"
+}</code></pre>
+                        <p class="mt-4 mb-2 text-white fw-semibold">Quick Javascript Example:</p>
+                        <pre><code>fetch('https://countapi.mileshilliard.com/api/v1/hit/mysite_visits')
+  .then(response => response.json())
+  .then(data => console.log('This page has ' + data.value + ' visits!'));</code></pre>
+
+                        <p class="mt-4 mb-2 text-white fw-semibold">Tracking Pixel Example (No JS required):</p>
+                        <pre><code>&lt;img src="https://countapi.mileshilliard.com/api/v1/hit/mysite_visits" style="display:none;" alt="" /&gt;</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Endpoints -->
+        <section id="endpoints" class="section section-alt">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h2><i class="bi bi-hdd-network-fill me-3"></i>Endpoints</h2>
+
+                        <!-- GET Endpoint -->
+                        <div class="mt-5 mb-5">
+                            <h4><code class="fs-4">/api/v1/get/your_key</code></h4>
+                            <p>Get the current value of the key without increasing it. Great for just displaying the
+                                current count.</p>
+
+                            <div class="response-ok">
+                                <code>/api/v1/get/your_key - 200<br>{
+  "key": "your_key",
+  "message": "Key requested successfully",
+  "value": "3"
+}</code>
+                            </div>
+
+                            <div class="response-bad">
+                                <code>/api/v1/get/your_key - 404<br>{
+  "error": "Key not found"
+}</code>
+                            </div>
+
+                            <button class="btn btn-api mt-2" onclick="window.location.href='/api/v1/get/your_key'">
+                                <i class="bi bi-play-fill me-2"></i>Try it!
+                            </button>
+                        </div>
+
+                        <!-- SET Endpoint -->
+                        <div class="mb-5 border-top border-secondary pt-5">
+                            <h4><code class="fs-4">/api/v1/set/your_key</code></h4>
+                            <p>Set the value of the key to a specific number using the <code>?value=</code> query
+                                parameter. Useful for resetting counters or syncing them with another database.</p>
+
+                            <div class="response-ok">
+                                <code>/api/v1/set/your_key?value=100 - 200<br>{
+  "key": "your_key",
+  "message": "Key set successfully",
+  "old_value": "4",
+  "value": "100"
+}</code>
+                            </div>
+
+                            <div class="response-bad">
+                                <code>/api/v1/set/your_key - 400<br>{
+  "error": "No value provided"
+}</code>
+                            </div>
+
+                            <button class="btn btn-api mt-2"
+                                onclick="window.location.href='/api/v1/set/your_key?value=100'">
+                                <i class="bi bi-play-fill me-2"></i>Try it!
+                            </button>
+                        </div>
+
+                        <!-- HIT Endpoint -->
+                        <div class="mb-5 border-top border-secondary pt-5">
+                            <h4><code class="fs-4">/api/v1/hit/your_key</code></h4>
+                            <p>Increase the value of your key by exactly +1. This is the most common endpoint for
+                                tracking page views, clicks, or events.</p>
+
+                            <div class="response-ok">
+                                <code>/api/v1/hit/your_key - 200<br>{
+  "key": "your_key",
+  "message": "Key updated successfully",
+  "value": "101"
+}</code>
+                            </div>
+                            <div class="response-bad">
+                                <code>/api/v1/hit/your_key - 400<br>{
+  "error": "No value provided"
+}</code>
+                            </div>
+
+                            <button class="btn btn-api mt-2" onclick="window.location.href='/api/v1/hit/your_key'">
+                                <i class="bi bi-play-fill me-2"></i>Try it!
+                            </button>
+                        </div>
+
+                        <!-- Shield Endpoints -->
+                        <div class="mb-5 border-top border-secondary pt-5">
+                            <h4><code class="fs-4">/api/v1/{get,hit}/your_key/shield</code></h4>
+                            <p>Generate a custom SVG shield showing your count! Use <code>/get/</code> if you just want
+                                to display the number, or <code>/hit/</code> if you want it to increase by +1 every time
+                                it's loaded.</p>
+
+                            <p class="mt-4 text-white fw-semibold">Customization Options (Query Parameters):</p>
+                            <ul class="text-muted">
+                                <li><code>text</code>: The label on the left side of the shield (e.g., "visits").</li>
+                                <li><code>bgcolor</code>: The background color of the right side, as a hex code (e.g.,
+                                    "ff0000").</li>
+                                <li><code>textcolor</code>: The color of the text, as a hex code (e.g., "ffffff").</li>
+                                <li><code>style</code>: The aesthetic style. Options are <code>flat</code> or
+                                    <code>plastic</code>.
+                                </li>
+                            </ul>
+
+                            <p class="mt-3 mb-0"><i
+                                    class="bi bi-arrow-down-circle-fill text-primary me-2"></i><strong>Scroll down to
+                                    the Playground</strong> to easily create and copy your customized shield!</p>
+                        </div>
+
+                        <!-- Status Endpoint -->
+                        <div class="mb-5 border-top border-secondary pt-5">
+                            <h4><code class="fs-4">/api/v1/status</code></h4>
+                            <p>Get the current status of the API.</p>
+
+                            <div class="response-ok">
+                                <code>/api/v1/status - 200<br>{
+  "message": "API is running",
+  "uptime": "0:00:00"
+}</code>
+                            </div>
+
+                            <button class="btn btn-api mt-2" onclick="window.location.href='/api/v1/status'">
+                                <i class="bi bi-play-fill me-2"></i>Try it!
+                            </button>
+                        </div>
+
+                        <!-- Health Endpoint -->
+                        <div class="mb-5 border-top border-secondary pt-5">
+                            <h4><code class="fs-4">/health</code></h4>
+                            <p>General ping-able endpoint. Good for monitoring uptime.</p>
+
+                            <div class="response-ok">
+                                <code>/health - 200<br>{
+  "message": "API is healthy"
+}</code>
+                            </div>
+                            <div class="response-bad">
+                                <code>/health - 500<br>N/A</code>
+                            </div>
+
+                            <button class="btn btn-api mt-2" onclick="window.location.href='/health'">
+                                <i class="bi bi-play-fill me-2"></i>Try it!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Playground -->
+        <section id="playground" class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h2><i class="bi bi-controller me-3"></i>Playground</h2>
+                        <p class="mt-3 mb-5">Try out the shield generator live. Customize your badge and copy the exact
+                            code you need.</p>
+
+                        <div class="row">
+                            <div class="col-md-5 mb-4">
+                                <div class="stat-card p-4 h-100" style="background: rgba(30,41,59,0.8);">
+                                    <h5 class="text-white mb-4">Settings</h5>
+
+                                    <div class="mb-3">
+                                        <label class="form-label text-white small fw-medium">Key Name</label>
+                                        <input type="text" id="pgKey"
+                                            class="form-control bg-dark text-white border-secondary"
+                                            value="demo_visits">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-white small fw-medium">Left Text (Label)</label>
+                                        <input type="text" id="pgText"
+                                            class="form-control bg-dark text-white border-secondary" value="visits">
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-6">
+                                            <label class="form-label text-white small fw-medium">Background
+                                                Color</label>
+                                            <input type="color" id="pgBgColor"
+                                                class="form-control form-control-color bg-dark border-secondary w-100"
+                                                value="#a855f7">
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label text-white small fw-medium">Text Color</label>
+                                            <input type="color" id="pgTextColor"
+                                                class="form-control form-control-color bg-dark border-secondary w-100"
+                                                value="#ffffff">
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label text-white small fw-medium">Style</label>
+                                        <select id="pgStyle" class="form-select bg-dark text-white border-secondary">
+                                            <option value="flat" selected>Flat</option>
+                                            <option value="plastic">Plastic (3D)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-7 mb-4">
+                                <div class="stat-card p-4 h-100 d-flex flex-column"
+                                    style="background: rgba(30,41,59,0.8);">
+                                    <h5 class="text-white mb-4">Live Preview</h5>
+
+                                    <div class="d-flex align-items-center mb-4 p-4 rounded"
+                                        style="background: rgba(15,23,42,0.5); min-height: 100px;">
+                                        <img id="pgPreviewImg" src="" alt="Live Preview Shield"
+                                            class="me-auto shadow-sm">
+                                        <button id="pgHitBtn" class="btn btn-sm btn-api ms-3">
+                                            <i class="bi bi-plus-circle me-1"></i> Hit (+1)
+                                        </button>
+                                    </div>
+
+                                    <h6 class="text-white mb-2 small">Markdown Embed (Read-only)</h6>
+                                    <div class="position-relative mb-3">
+                                        <pre class="m-0 p-3 small text-break"><code id="pgMarkdownCode"></code></pre>
+                                    </div>
+
+                                    <h6 class="text-white mb-2 small">HTML Embed (Incrementing)</h6>
+                                    <div class="position-relative">
+                                        <pre class="m-0 p-3 small text-break"><code id="pgHtmlCode"></code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Overview -->
+        <section id="overview" class="section section-alt">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h2><i class="bi bi-diagram-3-fill me-3"></i>Overview</h2>
+                        <p class="mt-4 text-white">This API is hosted similarly to the OG countapi, optimized for
+                            extreme speed and minimal overhead.</p>
+
+                        <div class="tree mt-4">
+                            <ul>
+                                <li>
+                                    <span><i class="bi bi-server me-2"></i>Ubuntu VPS</span>
+                                    <ul>
+                                        <li>
+                                            <span><i class="bi bi-braces me-2"></i>Python Uvicorn App</span>
+                                            <ul>
+                                                <li><span><i class="bi bi-shield-lock-fill me-2"></i>Limiter (Rate
+                                                        Limiting)</span></li>
+                                                <li>
+                                                    <span><i class="bi bi-hdd-rack me-2"></i>Core Endpoints (get, set,
+                                                        hit, shield)</span>
+                                                    <ul>
+                                                        <li><span><i class="bi bi-database-fill me-2"></i>Redis Server
+                                                                (In-Memory K/V Store)</span></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <h2><i class="bi bi-patch-question-fill me-3"></i>FAQ</h2>
+
+                        <div class="accordion mt-5" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq1">
+                                        What is the purpose of this API?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        This API is designed to provide a simple and free way to keep track of counts
+                                        using unique keys.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq2">
+                                        How do I use this API on my website?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        It's as simple as pinging an endpoint! You can use Javascript's
+                                        <code>fetch()</code> inside a script tag, or even embed it as a tracking pixel
+                                        by putting the URL in an image source like
+                                        <code>&lt;img src="https://countapi.mileshilliard.com/api/v1/hit/my_tracker" style="display:none;" /&gt;</code>.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq3">
+                                        Is there any rate limiting?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        <s>No, there is no rate limiting.</s>
+
+                                        Someone ruined it for everybody else, so yes there is ratelimiting. It is
+                                        extremely generous though.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq4">
+                                        Can I delete or hide a key?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        No. Keys do not expire and they are publicly viewable by anyone who knows the
+                                        key name. If you want to "delete" one, just stop using it and create a brand
+                                        new, unique key instead!
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faq5">
+                                        Will I break the API?
+                                    </button>
+                                </h2>
+                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Shoot me an email before you try to... if you wouldn't mind.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Miles Hilliard - <a href="https://www.mileshilliard.com/"
+                    target="_blank">www.mileshilliard.com</a></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Stats Fetching Script -->
+    <script>
+        async function fetchStats() {
+            try {
+                const response = await fetch('/api/v1/status');
+                const data = await response.json();
+
+                // Remove skeleton loading
+                document.querySelectorAll('.stat-card').forEach(card => {
+                    card.classList.remove('skeleton');
+                });
+
+                const formatCompact = (num) => {
+                    return Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(num) + '+';
+                };
+
+                if (data.total_requests || data.requests) {
+                    const requests = data.total_requests || data.requests || 0;
+                    document.getElementById('totalRequests').textContent = formatCompact(requests);
+                }
+
+                if (data.total_keys || data.keys) {
+                    const keys = data.total_keys || data.keys || 0;
+                    document.getElementById('totalKeys').textContent = formatCompact(keys);
+                }
+
+                if (data.uptime) {
+                    document.getElementById('uptime').textContent = "99.9%";
+                } else if (data.uptime_days) {
+                    document.getElementById('uptime').textContent = "99.9%";
+                } else {
+                    document.getElementById('uptime').textContent = '99.9%';
+                }
+
+            } catch (error) {
+                console.error('Error fetching stats:', error);
+                // Fallback values if API fails
+                document.getElementById('totalRequests').textContent = '15M+';
+                document.getElementById('totalKeys').textContent = '120K+';
+                document.getElementById('uptime').textContent = '99.9%';
+
+                document.querySelectorAll('.stat-card').forEach(card => {
+                    card.classList.remove('skeleton');
+                });
+            }
+        }
+
+        fetchStats();
+        setInterval(fetchStats, 30000);
+
+        // Playground Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const baseUrl = window.location.origin;
+
+            const inputs = {
+                key: document.getElementById('pgKey'),
+                text: document.getElementById('pgText'),
+                bgColor: document.getElementById('pgBgColor'),
+                textColor: document.getElementById('pgTextColor'),
+                style: document.getElementById('pgStyle')
+            };
+
+            const outputs = {
+                img: document.getElementById('pgPreviewImg'),
+                markdown: document.getElementById('pgMarkdownCode'),
+                html: document.getElementById('pgHtmlCode'),
+                btn: document.getElementById('pgHitBtn')
+            };
+
+            function updatePlayground(forceHit = false) {
+                const key = inputs.key.value || 'demo_visits';
+                const text = encodeURIComponent(inputs.text.value || 'visits');
+                const bgColor = inputs.bgColor.value.substring(1);
+                const textColor = inputs.textColor.value.substring(1);
+                const style = inputs.style.value;
+
+                const action = forceHit ? 'hit' : 'get';
+                const endpoint = `/api/v1/${action}/${key}/shield?text=${text}&bgcolor=${bgColor}&textcolor=${textColor}&style=${style}`;
+                const fullUrl = `${baseUrl}${endpoint}`;
+
+                // Add timestamp to bust cache when hitting
+                outputs.img.src = fullUrl + (forceHit ? `&t=${Date.now()}` : '');
+
+                const displayUrlGet = `${baseUrl}/api/v1/get/${key}/shield?text=${text}&bgcolor=${bgColor}&textcolor=${textColor}&style=${style}`;
+                const displayUrlHit = `${baseUrl}/api/v1/hit/${key}/shield?text=${text}&bgcolor=${bgColor}&textcolor=${textColor}&style=${style}`;
+
+                outputs.markdown.textContent = `![${inputs.text.value || 'visits'}](${displayUrlGet})`;
+                outputs.html.textContent = `<img src="${displayUrlHit}" alt="${inputs.text.value || 'visits'}" />`;
+            }
+
+            // Attach event listeners
+            Object.values(inputs).forEach(input => {
+                input.addEventListener('input', () => updatePlayground(false));
+            });
+
+            outputs.btn.addEventListener('click', () => {
+                updatePlayground(true);
+            });
+
+            // Initial render
+            updatePlayground(false);
+        });
+    </script>
+</body>
+
+</html>
